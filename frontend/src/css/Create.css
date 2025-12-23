@@ -1,0 +1,107 @@
+/* Create.css — styles for CreateSchedule page */
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --accent: #6c63ff;
+  --accent-2: #8b5cf6;
+  --muted: #6b7280;
+  --border: #e6e9ef;
+}
+
+html,body{
+  height:100%;
+  background: var(--bg);
+}
+
+.availability-container{
+  max-width: 760px;
+  margin: 48px auto;
+  background: var(--card);
+  padding: 28px 28px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.availability-container h2{
+  margin: 0 0 14px 0;
+  color: #0f172a;
+  font-size: 1.5rem;
+  letter-spacing: -0.2px;
+}
+
+form{
+  display: grid;
+  gap: 14px;
+}
+
+.name-field{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name-field label{
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.name-field input[type="text"],
+.name-field input[type="date"],
+.name-field input[type="number"]{
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fbfdff;
+  transition: box-shadow .12s ease, border-color .12s ease;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.name-field input::placeholder{ color: #c7cbd6; }
+
+.name-field input:focus{
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(107, 99, 255, 0.10);
+}
+
+.name-field input[type="checkbox"]{
+  transform: scale(1.05);
+  margin-left: 8px;
+}
+
+input[type="submit"]{
+  margin-top: 6px;
+  display: inline-block;
+  width: 100%;
+  padding: 12px 14px;
+  color: white;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.16);
+  transition: transform .08s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+input[type="submit"]:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(108, 99, 255, 0.20);
+}
+
+/* small helper text */
+.small-note{
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* responsive tweaks */
+@media (max-width: 520px){
+  .availability-container{ margin: 22px 16px; padding: 18px; }
+  .availability-container h2{ font-size: 1.25rem; }
+  input[type="submit"]{ padding: 12px; }
+}
