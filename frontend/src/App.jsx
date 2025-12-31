@@ -7,6 +7,7 @@ import Home from "./pages/Home.jsx";
 import Availability from "./pages/Availability.jsx";
 import CreateSchedule from "./pages/CreateSchedule.jsx";
 import ViewSchedules from "./pages/ViewSchedules.jsx";
+import ViewShifts from "./pages/ViewShifts.jsx";
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
           <Route path="/availability" element={<Availability />} />
           <Route path="/create_schedule" element={<CreateSchedule />} />
           <Route path="/view_schedules" element={<ViewSchedules />} />
+          <Route path="/view_shifts" element={<ViewShifts />} />
         </Routes>
       </main>
 

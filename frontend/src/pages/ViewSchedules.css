@@ -59,10 +59,13 @@
 
 .shifts-section h4{ margin: 0 0 6px 0; }
 .shifts-list{ display:flex; flex-direction: column; gap: 10px; }
-.shift-item{ display:flex; justify-content: space-between; gap: 12px; align-items:center; padding: 8px; border-radius: 8px; background: #fbfdff; border: 1px solid #eef2ff; }
+.shift-item{ display:flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 8px; background: #fbfdff; border: 1px solid #eef2ff; }
+.shift-header{ display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.shift-date{ font-weight: 700; color: #4CAF50; font-size: 0.95rem; background: #e8f5e9; padding: 4px 10px; border-radius: 6px; }
 .shift-time{ font-weight: 700; color: #0f172a; }
-.shift-workers ul{ margin: 0; padding-left: 16px; }
-.shift-notes{ color: #374151; font-size: 0.95rem; }
+.shift-workers{ margin-top: 6px; }
+.shift-workers ul{ margin: 6px 0 0 0; padding-left: 16px; }
+.shift-notes{ color: #374151; font-size: 0.95rem; margin-top: 6px; }
 
 .retry-btn{ margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #e6e9ef; cursor: pointer; }
 

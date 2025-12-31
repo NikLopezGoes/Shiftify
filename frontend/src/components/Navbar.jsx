@@ -7,6 +7,7 @@ function NavBar() {
 
         <Link to="/home" className="homeBtn">Home</Link>
         <Link to="/view_schedules" className="viewButton">View Schedules</Link>
+        <Link to="/view_shifts" className="viewButton">View Shifts</Link>
         <Link to="/availability" className="submit_availbility_btn">Submit Availability</Link>
         <Link to="/create_schedule" className="createScheduleBtn">Create Schedule</Link>
       </nav>

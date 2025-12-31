@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 
 // represents an individual worker/admin in the system
 const userSchema = new mongoose.Schema({
+  userId: { type: Number, unique: true, sparse: true },
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },

@@ -4,11 +4,36 @@ import { User } from "../models/users.model.js";
 // Get all users
 export const getUsers = async (req, res) => {
   try {
-    const users = await User.find({});
-    res.status(200).json({ success: true, data: users });
+    let users = await User.find({}).populate('shifts');
+    
+    // Auto-assign userIds to any users that don't have one
+    let updated = false;
+    for (let user of users) {
+      if (!user.userId) {
+        const lastUser = await User.findOne({ userId: { $exists: true } }).sort({ userId: -1 });
+        user.userId = (lastUser?.userId || 0) + 1;
+        await user.save();
+        updated = true;
+      }
+    }
+    
+    // Refetch if we updated any
+    if (updated) {
+      users = await User.find({}).populate('shifts');
+    }
+    
+    res.status(200).json({ 
+      success: true, 
+      data: users,
+      count: users.length 
+    });
   } catch (error) {
-    console.log("error in fetching users:", error.message);
-    res.status(500).json({ success: false, message: "Server Error" });
+    console.error("error in fetching users:", error.message);
+    res.status(500).json({ 
+      success: false, 
+      message: "Failed to fetch users",
+      error: error.message 
+    });
   }
 };
 
@@ -17,24 +42,38 @@ export const createUsers = async (req, res) => {
   const { name, email, password, isAdmin } = req.body;
 
   if (!name || !email || !password) {
-    return res
-      .status(400)
-      .json({ success: false, message: "Please provide name, email, and password" });
+    return res.status(400).json({ 
+      success: false, 
+      message: "Please provide name, email, and password" 
+    });
   }
 
-  const newUser = new User({
-    name,
-    email,
-    password,
-    isAdmin: isAdmin || false,
-  });
-
   try {
+    // Generate the next userId
+    const lastUser = await User.findOne().sort({ userId: -1 });
+    const nextUserId = (lastUser?.userId || 0) + 1;
+
+    const newUser = new User({
+      userId: nextUserId,
+      name,
+      email,
+      password,
+      isAdmin: isAdmin || false,
+    });
+
     await newUser.save();
-    res.status(201).json({ success: true, data: newUser });
+    res.status(201).json({ 
+      success: true, 
+      data: newUser,
+      message: "User created successfully" 
+    });
   } catch (error) {
     console.error("Error in Create user:", error.message);
-    res.status(500).json({ success: false, message: "Server Error" });
+    res.status(500).json({ 
+      success: false, 
+      message: "Failed to create user",
+      error: error.message 
+    });
   }
 };
 
@@ -44,18 +83,38 @@ export const updateUsers = async (req, res) => {
   const { name, email, password, isAdmin } = req.body;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(404).json({ success: false, message: "Invalid User Id" });
+    return res.status(400).json({ 
+      success: false, 
+      message: "Invalid User ID format" 
+    });
   }
 
   try {
     const updatedUser = await User.findByIdAndUpdate(
       id,
       { name, email, password, isAdmin },
-      { new: true }
+      { new: true, runValidators: true }
     );
-    res.status(200).json({ success: true, data: updatedUser });
+    
+    if (!updatedUser) {
+      return res.status(404).json({ 
+        success: false, 
+        message: "User not found" 
+      });
+    }
+    
+    res.status(200).json({ 
+      success: true, 
+      data: updatedUser,
+      message: "User updated successfully" 
+    });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Server Error" });
+    console.error("Error updating user:", error.message);
+    res.status(500).json({ 
+      success: false, 
+      message: "Failed to update user",
+      error: error.message 
+    });
   }
 };
 
@@ -64,14 +123,33 @@ export const deleteUsers = async (req, res) => {
   const { id } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(404).json({ success: false, message: "Invalid User Id" });
+    return res.status(400).json({ 
+      success: false, 
+      message: "Invalid User ID format" 
+    });
   }
 
   try {
-    await User.findByIdAndDelete(id);
-    res.status(200).json({ success: true, message: "User deleted" });
+    const deletedUser = await User.findByIdAndDelete(id);
+    
+    if (!deletedUser) {
+      return res.status(404).json({ 
+        success: false, 
+        message: "User not found" 
+      });
+    }
+    
+    res.status(200).json({ 
+      success: true, 
+      message: "User deleted successfully",
+      deletedId: id 
+    });
   } catch (error) {
-    console.log("error in deleting user:", error.message);
-    res.status(500).json({ success: false, message: "Server Error" });
+    console.error("error in deleting user:", error.message);
+    res.status(500).json({ 
+      success: false, 
+      message: "Failed to delete user",
+      error: error.message 
+    });
   }
 };

@@ -10,9 +10,21 @@ function Home() {
     upcomingShifts: 0
   });
 
+  const [currentTime, setCurrentTime] = useState(new Date());
+
   useEffect(() => {
     // Fetch dashboard stats
     fetchStats();
+  }, []);
+
+  useEffect(() => {
+    // Update time every second
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    // Cleanup interval on unmount
+    return () => clearInterval(timer);
   }, []);
 
   const fetchStats = async () => {
@@ -59,7 +71,7 @@ function Home() {
         </div>
         <div className="current-time">
           <div className="time-display">
-            {new Date().toLocaleDateString('en-US', { 
+            {currentTime.toLocaleDateString('en-US', { 
               weekday: 'long', 
               year: 'numeric', 
               month: 'long', 
@@ -67,9 +79,10 @@ function Home() {
             })}
           </div>
           <div className="time-clock">
-            {new Date().toLocaleTimeString('en-US', { 
+            {currentTime.toLocaleTimeString('en-US', { 
               hour: '2-digit', 
               minute: '2-digit',
+              second: '2-digit',
               hour12: true 
             })}
           </div>
